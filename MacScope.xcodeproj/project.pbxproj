@@ -1,0 +1,487 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A00000000000000000000001 /* MacScopeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000101 /* MacScopeApp.swift */; };
+		A00000000000000000000002 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000102 /* AppState.swift */; };
+		A00000000000000000000003 /* MenuBarRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000103 /* MenuBarRootView.swift */; };
+		A00000000000000000000004 /* DashboardSummaryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000104 /* DashboardSummaryView.swift */; };
+		A00000000000000000000005 /* ProcessListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000105 /* ProcessListView.swift */; };
+		A00000000000000000000006 /* AlertsPlaceholderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000106 /* AlertsPlaceholderView.swift */; };
+		A00000000000000000000007 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000107 /* SettingsView.swift */; };
+		A00000000000000000000008 /* SystemSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000108 /* SystemSnapshot.swift */; };
+		A00000000000000000000009 /* CPUStats.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000109 /* CPUStats.swift */; };
+		A0000000000000000000000A /* MemoryStats.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000010A /* MemoryStats.swift */; };
+		A0000000000000000000000B /* SwapStats.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000010B /* SwapStats.swift */; };
+		A0000000000000000000000C /* DiskStats.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000010C /* DiskStats.swift */; };
+		A0000000000000000000000D /* NetworkStats.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000010D /* NetworkStats.swift */; };
+		A0000000000000000000000E /* BatteryStats.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000010E /* BatteryStats.swift */; };
+		A0000000000000000000000F /* ProcessStats.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000010F /* ProcessStats.swift */; };
+		A00000000000000000000010 /* DeveloperTool.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000110 /* DeveloperTool.swift */; };
+		A00000000000000000000011 /* MetricSample.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000111 /* MetricSample.swift */; };
+		A00000000000000000000012 /* AlertRule.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000112 /* AlertRule.swift */; };
+		A00000000000000000000013 /* AlertEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000113 /* AlertEvent.swift */; };
+		A00000000000000000000014 /* MonitoringPreferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000114 /* MonitoringPreferences.swift */; };
+		A00000000000000000000015 /* MetricCollectorProtocols.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000115 /* MetricCollectorProtocols.swift */; };
+		A00000000000000000000016 /* MonitoringService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000116 /* MonitoringService.swift */; };
+		A00000000000000000000017 /* ProcessDiscovering.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000117 /* ProcessDiscovering.swift */; };
+		A00000000000000000000018 /* MetricSampleRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000118 /* MetricSampleRecord.swift */; };
+		A00000000000000000000019 /* AlertEventRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000119 /* AlertEventRecord.swift */; };
+		A0000000000000000000001A /* HistoryRetentionPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000011A /* HistoryRetentionPolicy.swift */; };
+		A0000000000000000000001B /* NotificationScheduling.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000011B /* NotificationScheduling.swift */; };
+		A0000000000000000000001C /* Double+Clamp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000011C /* Double+Clamp.swift */; };
+		A0000000000000000000001D /* ByteCountFormatter+MacScope.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000011D /* ByteCountFormatter+MacScope.swift */; };
+		A0000000000000000000001E /* MacOSMetricCollectorNotes.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000011E /* MacOSMetricCollectorNotes.swift */; };
+		A00000000000000000000021 /* DeveloperToolClassificationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000201 /* DeveloperToolClassificationTests.swift */; };
+		A00000000000000000000022 /* MetricModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000202 /* MetricModelTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A00000000000000000000301 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A00000000000000000000401 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A00000000000000000000501;
+			remoteInfo = MacScope;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		A00000000000000000000101 /* MacScopeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacScopeApp.swift; sourceTree = "<group>"; };
+		A00000000000000000000102 /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
+		A00000000000000000000103 /* MenuBarRootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarRootView.swift; sourceTree = "<group>"; };
+		A00000000000000000000104 /* DashboardSummaryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardSummaryView.swift; sourceTree = "<group>"; };
+		A00000000000000000000105 /* ProcessListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProcessListView.swift; sourceTree = "<group>"; };
+		A00000000000000000000106 /* AlertsPlaceholderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlertsPlaceholderView.swift; sourceTree = "<group>"; };
+		A00000000000000000000107 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		A00000000000000000000108 /* SystemSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemSnapshot.swift; sourceTree = "<group>"; };
+		A00000000000000000000109 /* CPUStats.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CPUStats.swift; sourceTree = "<group>"; };
+		A0000000000000000000010A /* MemoryStats.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemoryStats.swift; sourceTree = "<group>"; };
+		A0000000000000000000010B /* SwapStats.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwapStats.swift; sourceTree = "<group>"; };
+		A0000000000000000000010C /* DiskStats.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiskStats.swift; sourceTree = "<group>"; };
+		A0000000000000000000010D /* NetworkStats.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkStats.swift; sourceTree = "<group>"; };
+		A0000000000000000000010E /* BatteryStats.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BatteryStats.swift; sourceTree = "<group>"; };
+		A0000000000000000000010F /* ProcessStats.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProcessStats.swift; sourceTree = "<group>"; };
+		A00000000000000000000110 /* DeveloperTool.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeveloperTool.swift; sourceTree = "<group>"; };
+		A00000000000000000000111 /* MetricSample.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetricSample.swift; sourceTree = "<group>"; };
+		A00000000000000000000112 /* AlertRule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlertRule.swift; sourceTree = "<group>"; };
+		A00000000000000000000113 /* AlertEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlertEvent.swift; sourceTree = "<group>"; };
+		A00000000000000000000114 /* MonitoringPreferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonitoringPreferences.swift; sourceTree = "<group>"; };
+		A00000000000000000000115 /* MetricCollectorProtocols.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetricCollectorProtocols.swift; sourceTree = "<group>"; };
+		A00000000000000000000116 /* MonitoringService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonitoringService.swift; sourceTree = "<group>"; };
+		A00000000000000000000117 /* ProcessDiscovering.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProcessDiscovering.swift; sourceTree = "<group>"; };
+		A00000000000000000000118 /* MetricSampleRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetricSampleRecord.swift; sourceTree = "<group>"; };
+		A00000000000000000000119 /* AlertEventRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlertEventRecord.swift; sourceTree = "<group>"; };
+		A0000000000000000000011A /* HistoryRetentionPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryRetentionPolicy.swift; sourceTree = "<group>"; };
+		A0000000000000000000011B /* NotificationScheduling.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationScheduling.swift; sourceTree = "<group>"; };
+		A0000000000000000000011C /* Double+Clamp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Double+Clamp.swift"; sourceTree = "<group>"; };
+		A0000000000000000000011D /* ByteCountFormatter+MacScope.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ByteCountFormatter+MacScope.swift"; sourceTree = "<group>"; };
+		A0000000000000000000011E /* MacOSMetricCollectorNotes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacOSMetricCollectorNotes.swift; sourceTree = "<group>"; };
+		A00000000000000000000201 /* DeveloperToolClassificationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeveloperToolClassificationTests.swift; sourceTree = "<group>"; };
+		A00000000000000000000202 /* MetricModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetricModelTests.swift; sourceTree = "<group>"; };
+		A000000000000000000002F1 /* MacScope.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MacScope.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A000000000000000000002F2 /* MacScopeTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MacScopeTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A00000000000000000000601 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		A00000000000000000000602 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A00000000000000000000701 = {
+			isa = PBXGroup;
+			children = (
+				A00000000000000000000702 /* MacScope */,
+				A00000000000000000000720 /* MacScopeTests */,
+				A00000000000000000000730 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A00000000000000000000702 /* MacScope */ = {
+			isa = PBXGroup;
+			children = (
+				A00000000000000000000703 /* App */,
+				A00000000000000000000704 /* Features */,
+				A00000000000000000000708 /* Core */,
+				A00000000000000000000714 /* Platform */,
+				A00000000000000000000718 /* Resources */,
+			);
+			path = MacScope;
+			sourceTree = "<group>";
+		};
+		A00000000000000000000703 /* App */ = {isa = PBXGroup; children = (A00000000000000000000101 /* MacScopeApp.swift */, A00000000000000000000102 /* AppState.swift */); path = App; sourceTree = "<group>"; };
+		A00000000000000000000704 /* Features */ = {isa = PBXGroup; children = (A00000000000000000000705 /* MenuBar */, A00000000000000000000706 /* Dashboard */, A00000000000000000000707 /* Processes */, A0000000000000000000071B /* Alerts */, A0000000000000000000071C /* Settings */); path = Features; sourceTree = "<group>"; };
+		A00000000000000000000705 /* MenuBar */ = {isa = PBXGroup; children = (A00000000000000000000103 /* MenuBarRootView.swift */); path = MenuBar; sourceTree = "<group>"; };
+		A00000000000000000000706 /* Dashboard */ = {isa = PBXGroup; children = (A00000000000000000000104 /* DashboardSummaryView.swift */); path = Dashboard; sourceTree = "<group>"; };
+		A00000000000000000000707 /* Processes */ = {isa = PBXGroup; children = (A00000000000000000000105 /* ProcessListView.swift */); path = Processes; sourceTree = "<group>"; };
+		A0000000000000000000071B /* Alerts */ = {isa = PBXGroup; children = (A00000000000000000000106 /* AlertsPlaceholderView.swift */); path = Alerts; sourceTree = "<group>"; };
+		A0000000000000000000071C /* Settings */ = {isa = PBXGroup; children = (A00000000000000000000107 /* SettingsView.swift */); path = Settings; sourceTree = "<group>"; };
+		A00000000000000000000708 /* Core */ = {isa = PBXGroup; children = (A00000000000000000000709 /* Models */, A0000000000000000000070A /* Metrics */, A0000000000000000000070B /* Processes */, A0000000000000000000070C /* Persistence */, A0000000000000000000070D /* Notifications */, A0000000000000000000070E /* Utilities */); path = Core; sourceTree = "<group>"; };
+		A00000000000000000000709 /* Models */ = {isa = PBXGroup; children = (A00000000000000000000108 /* SystemSnapshot.swift */, A00000000000000000000109 /* CPUStats.swift */, A0000000000000000000010A /* MemoryStats.swift */, A0000000000000000000010B /* SwapStats.swift */, A0000000000000000000010C /* DiskStats.swift */, A0000000000000000000010D /* NetworkStats.swift */, A0000000000000000000010E /* BatteryStats.swift */, A0000000000000000000010F /* ProcessStats.swift */, A00000000000000000000110 /* DeveloperTool.swift */, A00000000000000000000111 /* MetricSample.swift */, A00000000000000000000112 /* AlertRule.swift */, A00000000000000000000113 /* AlertEvent.swift */, A00000000000000000000114 /* MonitoringPreferences.swift */); path = Models; sourceTree = "<group>"; };
+		A0000000000000000000070A /* Metrics */ = {isa = PBXGroup; children = (A00000000000000000000115 /* MetricCollectorProtocols.swift */, A00000000000000000000116 /* MonitoringService.swift */); path = Metrics; sourceTree = "<group>"; };
+		A0000000000000000000070B /* Processes */ = {isa = PBXGroup; children = (A00000000000000000000117 /* ProcessDiscovering.swift */); path = Processes; sourceTree = "<group>"; };
+		A0000000000000000000070C /* Persistence */ = {isa = PBXGroup; children = (A00000000000000000000118 /* MetricSampleRecord.swift */, A00000000000000000000119 /* AlertEventRecord.swift */, A0000000000000000000011A /* HistoryRetentionPolicy.swift */); path = Persistence; sourceTree = "<group>"; };
+		A0000000000000000000070D /* Notifications */ = {isa = PBXGroup; children = (A0000000000000000000011B /* NotificationScheduling.swift */); path = Notifications; sourceTree = "<group>"; };
+		A0000000000000000000070E /* Utilities */ = {isa = PBXGroup; children = (A0000000000000000000011C /* Double+Clamp.swift */, A0000000000000000000011D /* ByteCountFormatter+MacScope.swift */); path = Utilities; sourceTree = "<group>"; };
+		A00000000000000000000714 /* Platform */ = {isa = PBXGroup; children = (A00000000000000000000715 /* macOS */); path = Platform; sourceTree = "<group>"; };
+		A00000000000000000000715 /* macOS */ = {isa = PBXGroup; children = (A0000000000000000000011E /* MacOSMetricCollectorNotes.swift */); path = macOS; sourceTree = "<group>"; };
+		A00000000000000000000718 /* Resources */ = {isa = PBXGroup; children = (); path = Resources; sourceTree = "<group>"; };
+		A00000000000000000000720 /* MacScopeTests */ = {isa = PBXGroup; children = (A00000000000000000000201 /* DeveloperToolClassificationTests.swift */, A00000000000000000000202 /* MetricModelTests.swift */); path = MacScopeTests; sourceTree = "<group>"; };
+		A00000000000000000000730 /* Products */ = {isa = PBXGroup; children = (A000000000000000000002F1 /* MacScope.app */, A000000000000000000002F2 /* MacScopeTests.xctest */); name = Products; sourceTree = "<group>"; };
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A00000000000000000000501 /* MacScope */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A00000000000000000000801 /* Build configuration list for PBXNativeTarget "MacScope" */;
+			buildPhases = (
+				A00000000000000000000611 /* Sources */,
+				A00000000000000000000601 /* Frameworks */,
+				A00000000000000000000621 /* Resources */,
+			);
+			buildRules = ();
+			dependencies = ();
+			name = MacScope;
+			productName = MacScope;
+			productReference = A000000000000000000002F1 /* MacScope.app */;
+			productType = "com.apple.product-type.application";
+		};
+		A00000000000000000000502 /* MacScopeTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A00000000000000000000802 /* Build configuration list for PBXNativeTarget "MacScopeTests" */;
+			buildPhases = (
+				A00000000000000000000612 /* Sources */,
+				A00000000000000000000602 /* Frameworks */,
+				A00000000000000000000622 /* Resources */,
+			);
+			buildRules = ();
+			dependencies = (
+				A00000000000000000000302 /* PBXTargetDependency */,
+			);
+			name = MacScopeTests;
+			productName = MacScopeTests;
+			productReference = A000000000000000000002F2 /* MacScopeTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A00000000000000000000401 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2650;
+				LastUpgradeCheck = 2650;
+				TargetAttributes = {
+					A00000000000000000000501 = {
+						CreatedOnToolsVersion = 26.5;
+					};
+					A00000000000000000000502 = {
+						CreatedOnToolsVersion = 26.5;
+						TestTargetID = A00000000000000000000501;
+					};
+				};
+			};
+			buildConfigurationList = A00000000000000000000800 /* Build configuration list for PBXProject "MacScope" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = A00000000000000000000701;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = A00000000000000000000730 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A00000000000000000000501 /* MacScope */,
+				A00000000000000000000502 /* MacScopeTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A00000000000000000000621 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		A00000000000000000000622 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A00000000000000000000611 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A00000000000000000000001 /* MacScopeApp.swift in Sources */,
+				A00000000000000000000002 /* AppState.swift in Sources */,
+				A00000000000000000000003 /* MenuBarRootView.swift in Sources */,
+				A00000000000000000000004 /* DashboardSummaryView.swift in Sources */,
+				A00000000000000000000005 /* ProcessListView.swift in Sources */,
+				A00000000000000000000006 /* AlertsPlaceholderView.swift in Sources */,
+				A00000000000000000000007 /* SettingsView.swift in Sources */,
+				A00000000000000000000008 /* SystemSnapshot.swift in Sources */,
+				A00000000000000000000009 /* CPUStats.swift in Sources */,
+				A0000000000000000000000A /* MemoryStats.swift in Sources */,
+				A0000000000000000000000B /* SwapStats.swift in Sources */,
+				A0000000000000000000000C /* DiskStats.swift in Sources */,
+				A0000000000000000000000D /* NetworkStats.swift in Sources */,
+				A0000000000000000000000E /* BatteryStats.swift in Sources */,
+				A0000000000000000000000F /* ProcessStats.swift in Sources */,
+				A00000000000000000000010 /* DeveloperTool.swift in Sources */,
+				A00000000000000000000011 /* MetricSample.swift in Sources */,
+				A00000000000000000000012 /* AlertRule.swift in Sources */,
+				A00000000000000000000013 /* AlertEvent.swift in Sources */,
+				A00000000000000000000014 /* MonitoringPreferences.swift in Sources */,
+				A00000000000000000000015 /* MetricCollectorProtocols.swift in Sources */,
+				A00000000000000000000016 /* MonitoringService.swift in Sources */,
+				A00000000000000000000017 /* ProcessDiscovering.swift in Sources */,
+				A00000000000000000000018 /* MetricSampleRecord.swift in Sources */,
+				A00000000000000000000019 /* AlertEventRecord.swift in Sources */,
+				A0000000000000000000001A /* HistoryRetentionPolicy.swift in Sources */,
+				A0000000000000000000001B /* NotificationScheduling.swift in Sources */,
+				A0000000000000000000001C /* Double+Clamp.swift in Sources */,
+				A0000000000000000000001D /* ByteCountFormatter+MacScope.swift in Sources */,
+				A0000000000000000000001E /* MacOSMetricCollectorNotes.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A00000000000000000000612 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A00000000000000000000021 /* DeveloperToolClassificationTests.swift in Sources */,
+				A00000000000000000000022 /* MetricModelTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		A00000000000000000000302 /* PBXTargetDependency */ = {isa = PBXTargetDependency; target = A00000000000000000000501 /* MacScope */; targetProxy = A00000000000000000000301 /* PBXContainerItemProxy */; };
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		A00000000000000000000900 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		A00000000000000000000901 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		A00000000000000000000910 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = MacScope;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
+				INFOPLIST_KEY_LSUIElement = YES;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2026 MacScope";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.macscope.MacScope;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		A00000000000000000000911 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				CODE_SIGN_INJECT_BASE_ENTITLEMENTS = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = MacScope;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
+				INFOPLIST_KEY_LSUIElement = YES;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2026 MacScope";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.macscope.MacScope;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		A00000000000000000000920 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.macscope.MacScopeTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 6.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MacScope.app/Contents/MacOS/MacScope";
+			};
+			name = Debug;
+		};
+		A00000000000000000000921 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.macscope.MacScopeTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 6.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MacScope.app/Contents/MacOS/MacScope";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A00000000000000000000800 /* Build configuration list for PBXProject "MacScope" */ = {isa = XCConfigurationList; buildConfigurations = (A00000000000000000000900 /* Debug */, A00000000000000000000901 /* Release */); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		A00000000000000000000801 /* Build configuration list for PBXNativeTarget "MacScope" */ = {isa = XCConfigurationList; buildConfigurations = (A00000000000000000000910 /* Debug */, A00000000000000000000911 /* Release */); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		A00000000000000000000802 /* Build configuration list for PBXNativeTarget "MacScopeTests" */ = {isa = XCConfigurationList; buildConfigurations = (A00000000000000000000920 /* Debug */, A00000000000000000000921 /* Release */); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+/* End XCConfigurationList section */
+	};
+	rootObject = A00000000000000000000401 /* Project object */;
+}
