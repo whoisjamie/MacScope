@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="JavaScriptLibraryMappings">
+    <excludedPredefinedLibrary name="MacScope/build/DmgSource/Applications/Codex.app/Contents/Resources/app.asar.unpacked/node_modules" />
+    <excludedPredefinedLibrary name="MacScope/build/DmgSource/Applications/Codex.app/Contents/Resources/cua_node/lib/node_modules" />
+    <excludedPredefinedLibrary name="MacScope/build/DmgSource/Applications/Codex.app/Contents/Resources/plugins/openai-bundled/plugins/browser/scripts/node_modules" />
+    <excludedPredefinedLibrary name="MacScope/build/DmgSource/Applications/Codex.app/Contents/Resources/plugins/openai-bundled/plugins/chrome/scripts/node_modules" />
+  </component>
+</project>

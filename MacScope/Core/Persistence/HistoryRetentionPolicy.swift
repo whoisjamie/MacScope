@@ -1,4 +1,5 @@
 import Foundation
+import OSLog
 
 struct HistoryRetentionPolicy: Equatable, Sendable {
     let retentionInterval: TimeInterval
@@ -14,29 +15,54 @@ struct HistoryRetentionPolicy: Equatable, Sendable {
 }
 
 actor MetricHistoryStore {
+    /// Re-encoding the full history JSON on every tick is wasteful; batching
+    /// bounds the loss window to this interval if the app exits uncleanly.
+    private static let persistInterval: TimeInterval = 30
+
     private let policy: HistoryRetentionPolicy
     private let storageURL: URL?
     private var samples: [MetricSample] = []
+    private var lastPersistedAt: Date = .distantPast
 
     init(policy: HistoryRetentionPolicy, storageURL: URL? = MetricHistoryStore.defaultStorageURL()) {
         self.policy = policy
         self.storageURL = storageURL
         self.samples = storageURL.flatMap { url in
-            guard let data = try? Data(contentsOf: url) else { return nil }
-            return try? JSONDecoder().decode([MetricSample].self, from: data)
+            guard let data = try? Data(contentsOf: url) else {
+                Logger.macScope.notice("No existing metric history at \(url.path)")
+                return nil
+            }
+            guard let decoded = try? JSONDecoder().decode([MetricSample].self, from: data) else {
+                Logger.macScope.error("Failed to decode metric history at \(url.path)")
+                return nil
+            }
+            return decoded
         } ?? []
     }
 
-    func append(_ newSamples: [MetricSample], now: Date = .now) -> [MetricSample] {
+    func append(_ newSamples: [MetricSample], now: Date = .now, retentionInterval: TimeInterval? = nil) -> [MetricSample] {
+        let effectivePolicy = retentionInterval.map(HistoryRetentionPolicy.init(retentionInterval:)) ?? policy
         samples.append(contentsOf: newSamples)
-        samples = policy.retainedSamples(from: samples, now: now)
-        persist()
+        samples = effectivePolicy.retainedSamples(from: samples, now: now)
+
+        if now.timeIntervalSince(lastPersistedAt) >= Self.persistInterval {
+            persist()
+            lastPersistedAt = now
+        }
+
         return samples
     }
 
     private func persist() {
-        guard let storageURL, let data = try? JSONEncoder().encode(samples) else { return }
-        try? data.write(to: storageURL, options: [.atomic])
+        guard let storageURL, let data = try? JSONEncoder().encode(samples) else {
+            Logger.macScope.error("Failed to encode metric history")
+            return
+        }
+        do {
+            try data.write(to: storageURL, options: [.atomic])
+        } catch {
+            Logger.macScope.error("Failed to write metric history: \(error.localizedDescription)")
+        }
     }
 
     private static func defaultStorageURL() -> URL? {

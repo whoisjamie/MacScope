@@ -8,6 +8,18 @@ enum MetricKind: String, Codable, Equatable, Sendable, CaseIterable {
     case diskWrite
     case networkDownload
     case networkUpload
+
+    var displayName: String {
+        switch self {
+        case .cpuUsage: "CPU"
+        case .memoryUsage: "Memory"
+        case .swapUsage: "Swap"
+        case .diskRead: "Disk Read"
+        case .diskWrite: "Disk Write"
+        case .networkDownload: "Download"
+        case .networkUpload: "Upload"
+        }
+    }
 }
 
 struct MetricSample: Identifiable, Codable, Equatable, Sendable {

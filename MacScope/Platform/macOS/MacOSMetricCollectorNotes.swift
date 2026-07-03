@@ -1,15 +1,7 @@
 import AppKit
-import Darwin
 import Foundation
-import IOKit
 import IOKit.ps
-
-enum MacOSMetricCollectorNotes {
-    static let cpuSource = "Mach host_processor_info with CPU tick deltas"
-    static let memorySource = "host_statistics64 and ProcessInfo.physicalMemory"
-    static let networkSource = "getifaddrs interface byte counters"
-    static let batterySource = "IOKit power source APIs"
-}
+import OSLog
 
 enum MacOSMetricError: Error {
     case machCallFailed(kern_return_t)
@@ -33,19 +25,20 @@ actor MacOSSystemSnapshotCollector: SystemSnapshotCollecting {
         async let disk = diskCollector.collectDiskStats()
         async let network = networkCollector.collectNetworkStats()
         async let battery = batteryCollector.collectBatteryStats()
-        async let topCPU = processCollector.topCPUProcesses(limit: 6)
-        async let topMemory = processCollector.topMemoryProcesses(limit: 6)
+        let thermal = SystemThermalState.from(ProcessInfo.processInfo.thermalState)
+        // 20 matches the maximum of the "Show N processes" preference.
+        async let processes = processCollector.sampleProcesses(limit: 20)
 
         return SystemSnapshot(
             capturedAt: .now,
-            cpu: (try? await cpu) ?? placeholder.cpu,
-            memory: (try? await memory) ?? placeholder.memory,
-            swap: (try? await swap) ?? SwapStats(totalBytes: 0, usedBytes: 0),
-            disk: (try? await disk) ?? DiskStats(totalCapacityBytes: 0, availableBytes: 0, readBytesPerSecond: 0, writeBytesPerSecond: 0),
-            network: (try? await network) ?? NetworkStats(downloadBytesPerSecond: 0, uploadBytesPerSecond: 0),
-            battery: (try? await battery) ?? BatteryStats(percentage: nil, isCharging: false, powerSource: .unknown),
-            topCPUProcesses: (try? await topCPU) ?? [],
-            topMemoryProcesses: (try? await topMemory) ?? [],
+            cpu: (try? await cpu) ?? { Logger.macScope.error("CPU collector failed"); return placeholder.cpu }(),
+            memory: (try? await memory) ?? { Logger.macScope.error("Memory collector failed"); return placeholder.memory }(),
+            swap: (try? await swap) ?? { Logger.macScope.error("Swap collector failed"); return SwapStats(totalBytes: 0, usedBytes: 0) }(),
+            disk: (try? await disk) ?? { Logger.macScope.error("Disk collector failed"); return DiskStats(totalCapacityBytes: 0, availableBytes: 0, readBytesPerSecond: 0, writeBytesPerSecond: 0) }(),
+            network: (try? await network) ?? { Logger.macScope.error("Network collector failed"); return NetworkStats(downloadBytesPerSecond: 0, uploadBytesPerSecond: 0) }(),
+            battery: (try? await battery) ?? { Logger.macScope.error("Battery collector failed"); return BatteryStats(percentage: nil, isCharging: false, powerSource: .unknown) }(),
+            thermalState: thermal,
+            processSample: (try? await processes) ?? { Logger.macScope.error("Process collector failed"); return .empty }(),
             historySamples: []
         )
     }
@@ -75,6 +68,7 @@ actor MacOSCPUCollector: CPUStatsCollecting {
         )
 
         guard result == KERN_SUCCESS, let info else {
+            Logger.macScope.error("host_processor_info failed: \(result)")
             throw MacOSMetricError.machCallFailed(result)
         }
 
@@ -111,6 +105,7 @@ struct MacOSMemoryCollector: MemoryStatsCollecting {
         }
 
         guard result == KERN_SUCCESS else {
+            Logger.macScope.error("host_statistics64 failed: \(result)")
             throw MacOSMetricError.machCallFailed(result)
         }
 
@@ -131,8 +126,21 @@ struct MacOSMemoryCollector: MemoryStatsCollecting {
             availableBytes: available,
             compressedBytes: compressed,
             wiredBytes: wired,
-            pressure: MemoryStatsCalculator.pressure(forUsageRatio: usageRatio)
+            freeBytes: free,
+            pressure: readKernelPressure() ?? MemoryStatsCalculator.pressure(forUsageRatio: usageRatio)
         )
+    }
+
+    /// Reads the kernel's own memory pressure level; more accurate than any
+    /// usage-ratio heuristic because macOS compresses and reclaims aggressively.
+    private func readKernelPressure() -> MemoryPressure? {
+        var level: Int32 = 0
+        var size = MemoryLayout<Int32>.stride
+        guard sysctlbyname("kern.memorystatus_vm_pressure_level", &level, &size, nil, 0) == 0 else {
+            return nil
+        }
+        let pressure = MemoryStatsCalculator.pressure(fromSysctlLevel: level)
+        return pressure == .unknown ? nil : pressure
     }
 }
 
@@ -143,6 +151,7 @@ struct MacOSSwapCollector: SwapStatsCollecting {
 
         let result = sysctlbyname("vm.swapusage", &usage, &size, nil, 0)
         guard result == 0 else {
+            Logger.macScope.error("sysctl vm.swapusage failed: \(result)")
             throw MacOSMetricError.sysctlFailed("vm.swapusage")
         }
 
@@ -180,6 +189,7 @@ actor MacOSDiskCollector: DiskStatsCollecting {
         var iterator: io_iterator_t = 0
         let matching = IOServiceMatching("IOBlockStorageDriver")
         guard IOServiceGetMatchingServices(kIOMainPortDefault, matching, &iterator) == KERN_SUCCESS else {
+            Logger.macScope.error("IOServiceGetMatchingServices failed for IOBlockStorageDriver")
             return DiskIOSample(capturedAt: .now, readBytes: 0, writeBytes: 0)
         }
 
@@ -246,6 +256,7 @@ actor MacOSNetworkCollector: NetworkStatsCollecting {
     private func readCounters() -> NetworkCounterSample {
         var interfaces: UnsafeMutablePointer<ifaddrs>?
         guard getifaddrs(&interfaces) == 0, let interfaces else {
+            Logger.macScope.error("getifaddrs failed")
             return NetworkCounterSample(capturedAt: .now, receivedBytes: 0, sentBytes: 0)
         }
 
@@ -298,6 +309,7 @@ struct MacOSBatteryCollector: BatteryStatsCollecting {
               let sources = IOPSCopyPowerSourcesList(info)?.takeRetainedValue() as? [CFTypeRef],
               let firstSource = sources.first,
               let description = IOPSGetPowerSourceDescription(info, firstSource)?.takeUnretainedValue() as? [String: Any] else {
+            Logger.macScope.error("IOPSCopyPowerSourcesInfo failed or no power sources")
             return BatteryStats(percentage: nil, isCharging: false, powerSource: .unknown)
         }
 
@@ -310,11 +322,25 @@ struct MacOSBatteryCollector: BatteryStatsCollecting {
         }
         let state = description[kIOPSPowerSourceStateKey] as? String
         let isCharging = (description[kIOPSIsChargingKey] as? Bool) ?? false
+        let cycleCount = description["CycleCount"] as? Int
+        let timeToEmpty = description[kIOPSTimeToEmptyKey] as? Int
+
+        var condition: BatteryCondition = .unknown
+        if let health = description["BatteryHealth"] as? String {
+            switch health {
+            case "Good": condition = .normal
+            case "Fair", "Poor": condition = .serviceRecommended
+            default: condition = .unknown
+            }
+        }
 
         return BatteryStats(
             percentage: percentage,
             isCharging: isCharging,
-            powerSource: powerSource(from: state)
+            powerSource: powerSource(from: state),
+            cycleCount: cycleCount,
+            condition: condition,
+            timeToEmpty: timeToEmpty
         )
     }
 
@@ -343,61 +369,61 @@ actor MacOSProcessDiscoverer: ProcessDiscovering {
     private var previousSample: [Int32: ProcessTimingSample] = [:]
     private let processorCount = max(ProcessInfo.processInfo.processorCount, 1)
 
-    func topCPUProcesses(limit: Int) async throws -> [ProcessStats] {
+    func sampleProcesses(limit: Int) async throws -> ProcessSample {
         let rawProcesses = readProcesses()
         let now = Date()
-        let ranked = rawProcesses.map { raw -> ProcessStats in
+        let all = rawProcesses.map { raw -> ProcessStats in
             let previous = previousSample[raw.pid]
             let current = ProcessTimingSample(capturedAt: now, totalCPUTimeNanoseconds: raw.totalCPUTimeNanoseconds)
             let cpuRatio = current.cpuUsageRatio(since: previous, processorCount: processorCount)
 
             return raw.asProcessStats(cpuUsageRatio: cpuRatio)
         }
-        .sorted { $0.cpuUsageRatio > $1.cpuUsageRatio }
 
         previousSample = Dictionary(uniqueKeysWithValues: rawProcesses.map {
             ($0.pid, ProcessTimingSample(capturedAt: now, totalCPUTimeNanoseconds: $0.totalCPUTimeNanoseconds))
         })
 
-        return Array(ranked.prefix(limit))
-    }
-
-    func topMemoryProcesses(limit: Int) async throws -> [ProcessStats] {
-        Array(
-            readProcesses()
-                .map { $0.asProcessStats(cpuUsageRatio: 0) }
-                .sorted { $0.residentMemoryBytes > $1.residentMemoryBytes }
-                .prefix(limit)
+        return ProcessSample(
+            topCPU: Array(all.sorted { $0.cpuUsageRatio > $1.cpuUsageRatio }.prefix(limit)),
+            topMemory: Array(all.sorted { $0.residentMemoryBytes > $1.residentMemoryBytes }.prefix(limit)),
+            toolGroups: DeveloperToolGroup.aggregate(from: all)
         )
     }
 
     private func readProcesses() -> [RawProcessSample] {
         let byteCount = proc_listpids(UInt32(PROC_ALL_PIDS), 0, nil, 0)
-        guard byteCount > 0 else { return [] }
+        guard byteCount > 0 else {
+            Logger.macScope.error("proc_listpids returned 0 bytes")
+            return []
+        }
 
         let pidCount = Int(byteCount) / MemoryLayout<pid_t>.stride
         var pids = [pid_t](repeating: 0, count: pidCount)
         let bytesWritten = proc_listpids(UInt32(PROC_ALL_PIDS), 0, &pids, Int32(byteCount))
         let count = max(0, Int(bytesWritten) / MemoryLayout<pid_t>.stride)
 
+        // One lookup table per pass; per-pid runningApplications scans are O(n·m).
+        let runningApps = Dictionary(
+            NSWorkspace.shared.runningApplications.map { ($0.processIdentifier, $0) },
+            uniquingKeysWith: { first, _ in first }
+        )
+
         return pids.prefix(count).compactMap { pid in
             guard pid > 0 else { return nil }
-            return readProcess(pid: pid)
+            return readProcess(pid: pid, runningApp: runningApps[pid])
         }
     }
 
-    private func readProcess(pid: pid_t) -> RawProcessSample? {
+    private func readProcess(pid: pid_t, runningApp: NSRunningApplication?) -> RawProcessSample? {
         var taskInfo = proc_taskinfo()
         let taskInfoSize = MemoryLayout<proc_taskinfo>.stride
         let taskResult = proc_pidinfo(pid, PROC_PIDTASKINFO, 0, &taskInfo, Int32(taskInfoSize))
         guard taskResult == Int32(taskInfoSize) else { return nil }
 
-        var nameBuffer = [CChar](repeating: 0, count: Int(MAXCOMLEN + 1))
-        proc_name(pid, &nameBuffer, UInt32(nameBuffer.count))
-        let name = string(from: nameBuffer)
-
         let path = processPath(pid: pid)
-        let bundleID = bundleIdentifier(for: pid, path: path)
+        let name = displayName(pid: pid, path: path, runningApp: runningApp)
+        let bundleID = runningApp?.bundleIdentifier ?? bundleIdentifier(fromPath: path)
 
         return RawProcessSample(
             pid: pid,
@@ -409,6 +435,22 @@ actor MacOSProcessDiscoverer: ProcessDiscovering {
         )
     }
 
+    /// Prefers the user-facing app name, then the executable filename from the full
+    /// path (proc_name truncates to 16 characters), then the kernel short name.
+    private func displayName(pid: pid_t, path: String?, runningApp: NSRunningApplication?) -> String {
+        if let localizedName = runningApp?.localizedName, !localizedName.isEmpty {
+            return localizedName
+        }
+
+        if let path, let executable = path.split(separator: "/").last, !executable.isEmpty {
+            return String(executable)
+        }
+
+        var nameBuffer = [CChar](repeating: 0, count: Int(MAXCOMLEN + 1))
+        proc_name(pid, &nameBuffer, UInt32(nameBuffer.count))
+        return string(from: nameBuffer)
+    }
+
     private func processPath(pid: pid_t) -> String? {
         var pathBuffer = [CChar](repeating: 0, count: 4_096)
         let result = proc_pidpath(pid, &pathBuffer, UInt32(pathBuffer.count))
@@ -416,11 +458,7 @@ actor MacOSProcessDiscoverer: ProcessDiscovering {
         return string(from: pathBuffer)
     }
 
-    private func bundleIdentifier(for pid: pid_t, path: String?) -> String? {
-        if let app = NSWorkspace.shared.runningApplications.first(where: { $0.processIdentifier == pid }) {
-            return app.bundleIdentifier
-        }
-
+    private func bundleIdentifier(fromPath path: String?) -> String? {
         guard let path, path.hasSuffix(".app") else { return nil }
         return Bundle(path: path)?.bundleIdentifier
     }

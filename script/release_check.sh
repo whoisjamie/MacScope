@@ -23,7 +23,7 @@ if [[ ! -d "$APP_BUNDLE" ]]; then
 fi
 
 echo "== App metadata =="
-plutil -p "$APP_BUNDLE/Contents/Info.plist" | rg 'CFBundleIdentifier|CFBundleShortVersionString|CFBundleVersion|LSUIElement|LSMinimumSystemVersion|LSApplicationCategoryType'
+plutil -p "$APP_BUNDLE/Contents/Info.plist" | grep -E 'CFBundleIdentifier|CFBundleShortVersionString|CFBundleVersion|LSUIElement|LSMinimumSystemVersion|LSApplicationCategoryType'
 
 echo
 echo "== Code signature =="
@@ -42,5 +42,39 @@ else
 fi
 
 echo
-echo "Release check completed for $APP_BUNDLE"
+echo "== Running tests =="
+xcodebuild \
+  -project "$PROJECT" \
+  -scheme "$SCHEME" \
+  -configuration "$CONFIGURATION" \
+  -derivedDataPath "$DERIVED_DATA_PATH" \
+  test | grep -E "passed|failed|TEST SUCCEEDED|TEST FAILED"
+
+echo
+echo "== Validating collectors =="
+SUPPORT_DIR="$HOME/Library/Application Support/MacScope"
+METRICS_FILE="$SUPPORT_DIR/MetricSamples.json"
+ALERTS_FILE="$SUPPORT_DIR/AlertEvents.json"
+
+echo "Metrics storage: $METRICS_FILE"
+if [[ -f "$METRICS_FILE" ]]; then
+  echo "  MetricSamples exists: $(stat -f '%z' "$METRICS_FILE") bytes"
+  if grep -q '"cpuUsage"' "$METRICS_FILE" 2>/dev/null; then
+    echo "  CPU metric samples: present"
+  fi
+  if grep -q '"memoryUsage"' "$METRICS_FILE" 2>/dev/null; then
+    echo "  Memory metric samples: present"
+  fi
+else
+  echo "  No MetricSamples.json yet (expected on first run)"
+fi
+
+if [[ -f "$ALERTS_FILE" ]]; then
+  echo "  AlertEvents exists: $(stat -f '%z' "$ALERTS_FILE") bytes"
+else
+  echo "  No AlertEvents.json yet (expected on first run)"
+fi
+
+echo
+echo "== Release check completed for $APP_BUNDLE"
 

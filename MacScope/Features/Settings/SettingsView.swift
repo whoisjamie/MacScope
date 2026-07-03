@@ -1,7 +1,12 @@
+import OSLog
+import ServiceManagement
 import SwiftUI
 
 struct SettingsView: View {
     @Bindable var appState: AppState
+    @State private var launchAtLoginEnabled = SMAppService.mainApp.status == .enabled
+    @State private var showLaunchError = false
+    @State private var launchErrorMessage = ""
 
     private var preferences: MonitoringPreferences {
         appState.preferences
@@ -17,6 +22,22 @@ struct SettingsView: View {
                 )
 
                 Toggle("Enable alerts", isOn: boolBinding(\.alertsEnabled))
+
+                Toggle("Launch at Login", isOn: $launchAtLoginEnabled)
+                    .onChange(of: launchAtLoginEnabled) { _, enabled in
+                        do {
+                            if enabled {
+                                try SMAppService.mainApp.register()
+                            } else {
+                                try SMAppService.mainApp.unregister()
+                            }
+                        } catch {
+                            Logger.macScope.error("Failed to update launch at login: \(error.localizedDescription)")
+                            launchErrorMessage = error.localizedDescription
+                            showLaunchError = true
+                            launchAtLoginEnabled = SMAppService.mainApp.status == .enabled
+                        }
+                    }
             }
 
             Section("Alert Thresholds") {
@@ -25,14 +46,55 @@ struct SettingsView: View {
                 thresholdSlider(title: "Swap", value: doubleBinding(\.swapAlertThreshold))
             }
 
+            Section("Display") {
+                Stepper(
+                    "Show \(preferences.maxVisibleProcesses) processes",
+                    value: intBinding(\.maxVisibleProcesses),
+                    in: 3...20
+                )
+            }
+
+            Section("Dashboard Sections") {
+                Toggle("CPU", isOn: boolBinding(\.showCPU))
+                Toggle("Memory", isOn: boolBinding(\.showMemory))
+                Toggle("Disk", isOn: boolBinding(\.showDisk))
+                Toggle("Network", isOn: boolBinding(\.showNetwork))
+                Toggle("Battery", isOn: boolBinding(\.showBattery))
+            }
+
             Section("History") {
-                Text("High-frequency samples are retained for \(preferences.historyRetentionSeconds / 60) minutes by default.")
-                    .foregroundStyle(.secondary)
+                VStack(alignment: .leading) {
+                    HStack {
+                        Text("Retention")
+                        Spacer()
+                        Text("\(preferences.historyRetentionSeconds / 60) min")
+                            .monospacedDigit()
+                            .foregroundStyle(.secondary)
+                    }
+                    Slider(
+                        value: Binding {
+                            Double(preferences.historyRetentionSeconds)
+                        } set: { newValue in
+                            preferences.historyRetentionSeconds = Int(newValue)
+                            appState.preferencesChanged()
+                        },
+                        in: 300...7200,
+                        step: 60
+                    )
+                    Text("Samples older than \(preferences.historyRetentionSeconds / 60) minutes are trimmed automatically.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
             }
         }
         .formStyle(.grouped)
         .padding()
         .frame(width: 420)
+        .alert("Launch at Login", isPresented: $showLaunchError) {
+            Button("OK", role: .cancel) { }
+        } message: {
+            Text(launchErrorMessage)
+        }
     }
 
     private func thresholdSlider(title: String, value: Binding<Double>) -> some View {

@@ -8,7 +8,6 @@ struct ProcessStats: Identifiable, Equatable, Sendable {
     let cpuUsageRatio: Double
     let residentMemoryBytes: UInt64
     let developerTool: DeveloperTool?
-    let isTerminatedSample: Bool
 
     var id: Int32 { pid }
 
@@ -23,8 +22,7 @@ struct ProcessStats: Identifiable, Equatable, Sendable {
         path: String?,
         cpuUsageRatio: Double,
         residentMemoryBytes: UInt64,
-        developerTool: DeveloperTool?,
-        isTerminatedSample: Bool = false
+        developerTool: DeveloperTool?
     ) {
         self.pid = pid
         self.name = name
@@ -33,6 +31,5 @@ struct ProcessStats: Identifiable, Equatable, Sendable {
         self.cpuUsageRatio = cpuUsageRatio
         self.residentMemoryBytes = residentMemoryBytes
         self.developerTool = developerTool
-        self.isTerminatedSample = isTerminatedSample
     }
 }

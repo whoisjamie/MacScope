@@ -1,5 +1,4 @@
 import AppKit
-import SwiftData
 import SwiftUI
 
 @main
@@ -8,30 +7,42 @@ struct MacScopeApp: App {
 
     init() {
         let isRunningUnitTests = ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
+            || ProcessInfo.processInfo.environment["XCTestSessionIdentifier"] != nil
+            || ProcessInfo.processInfo.arguments.contains("-XCTest")
         let state = AppState(
             monitoringService: SystemMonitoringService(),
             startsMonitoring: false
         )
         _appState = State(initialValue: state)
 
-        Task { @MainActor in
-            if isRunningUnitTests {
-                try? await Task.sleep(for: .seconds(5))
-                NSApp.terminate(nil)
-                return
+        if !isRunningUnitTests {
+            Task { @MainActor in
+                state.startMonitoring()
             }
-
-            state.startMonitoring()
         }
     }
 
+    var iconName: String {
+        let cpu = appState.snapshot.cpu.totalUsageRatio
+        let mem = appState.snapshot.memory.usageRatio
+        let thermal = appState.snapshot.thermalState
+        if thermal == .critical || thermal == .serious || cpu > 0.85 || mem > 0.85 {
+            return "gauge.with.dots.needle.67percent"
+        }
+        if cpu > 0.5 || mem > 0.6 {
+            return "gauge.with.dots.needle.50percent"
+        }
+        return "gauge.with.dots.needle.33percent"
+    }
+
     var body: some Scene {
-        MenuBarExtra("MacScope", systemImage: "gauge.with.dots.needle.67percent") {
+        MenuBarExtra {
             MenuBarRootView(appState: appState)
-                .modelContainer(for: [
-                    MetricSampleRecord.self,
-                    AlertEventRecord.self
-                ])
+        } label: {
+            Label(
+                "\(Int(appState.snapshot.cpu.totalUsageRatio * 100))% \(Int(appState.snapshot.memory.usageRatio * 100))%",
+                systemImage: iconName
+            )
         }
         .menuBarExtraStyle(.window)
 

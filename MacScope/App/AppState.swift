@@ -11,6 +11,7 @@ final class AppState {
 
     private let monitoringService: any MonitoringService
     private let notificationScheduler: any NotificationScheduling
+    private let alertHistoryStore: AlertHistoryStore
     private var monitoringTask: Task<Void, Never>?
     private var alertCooldowns: [MetricKind: Date] = [:]
 
@@ -19,12 +20,18 @@ final class AppState {
         notificationScheduler: any NotificationScheduling = UserNotificationScheduler(),
         preferences: MonitoringPreferences = .load(),
         initialSnapshot: SystemSnapshot = .placeholder(),
+        alertHistoryStore: AlertHistoryStore = AlertHistoryStore(),
         startsMonitoring: Bool = true
     ) {
         self.monitoringService = monitoringService
         self.notificationScheduler = notificationScheduler
         self.preferences = preferences
         self.snapshot = initialSnapshot
+        self.alertHistoryStore = alertHistoryStore
+
+        Task { @MainActor in
+            self.recentAlertEvents = await self.alertHistoryStore.recent()
+        }
 
         if startsMonitoring {
             startMonitoring()
@@ -36,7 +43,11 @@ final class AppState {
         isMonitoring = true
 
         monitoringTask = Task {
-            for await nextSnapshot in monitoringService.snapshots(interval: Duration.seconds(preferences.refreshIntervalSeconds)) {
+            let stream = monitoringService.snapshots(
+                interval: Duration.seconds(preferences.refreshIntervalSeconds),
+                historyRetention: TimeInterval(preferences.historyRetentionSeconds)
+            )
+            for await nextSnapshot in stream {
                 guard !Task.isCancelled else { break }
                 snapshot = nextSnapshot
                 evaluateAlerts(for: nextSnapshot)
@@ -95,5 +106,54 @@ final class AppState {
         }
 
         recentAlertEvents = Array((deliverableEvents + recentAlertEvents).prefix(20))
+
+        Task {
+            let allEvents = await alertHistoryStore.append(deliverableEvents)
+            await MainActor.run {
+                recentAlertEvents = Array(allEvents.prefix(20))
+            }
+        }
+    }
+}
+
+actor AlertHistoryStore {
+    private let storageURL: URL?
+    private var events: [AlertEvent] = []
+
+    init(storageURL: URL? = AlertHistoryStore.defaultStorageURL()) {
+        self.storageURL = storageURL
+        self.events = storageURL.flatMap { url in
+            guard let data = try? Data(contentsOf: url) else { return nil }
+            return try? JSONDecoder().decode([AlertEvent].self, from: data)
+        } ?? []
+    }
+
+    func append(_ newEvents: [AlertEvent]) -> [AlertEvent] {
+        events.append(contentsOf: newEvents)
+        events = Array(events.suffix(100))
+        persist()
+        return newestFirst()
+    }
+
+    func recent() -> [AlertEvent] {
+        Array(newestFirst().prefix(20))
+    }
+
+    private func newestFirst() -> [AlertEvent] {
+        events.sorted(by: { $0.triggeredAt > $1.triggeredAt })
+    }
+
+    private func persist() {
+        guard let storageURL, let data = try? JSONEncoder().encode(events) else { return }
+        try? data.write(to: storageURL, options: [.atomic])
+    }
+
+    private static func defaultStorageURL() -> URL? {
+        guard let directory = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first else {
+            return nil
+        }
+        let appDirectory = directory.appendingPathComponent("MacScope", isDirectory: true)
+        try? FileManager.default.createDirectory(at: appDirectory, withIntermediateDirectories: true)
+        return appDirectory.appendingPathComponent("AlertEvents.json")
     }
 }

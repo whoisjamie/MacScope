@@ -42,6 +42,10 @@ enum DeveloperTool: String, CaseIterable, Equatable, Sendable {
         }
     }
 
+    var sortOrder: Int {
+        DeveloperTool.allCases.firstIndex(of: self) ?? .max
+    }
+
     static func classify(name: String, bundleIdentifier: String? = nil, path: String? = nil) -> DeveloperTool? {
         let haystack = [name, bundleIdentifier, path]
             .compactMap { $0?.lowercased() }
@@ -92,6 +96,45 @@ enum DeveloperTool: String, CaseIterable, Equatable, Sendable {
         }
 
         return nil
+    }
+}
+
+/// Aggregated resource usage for all processes belonging to one developer tool,
+/// e.g. "Chrome (14 processes) — 2.1 GB".
+struct DeveloperToolGroup: Identifiable, Equatable, Sendable {
+    let tool: DeveloperTool
+    let processCount: Int
+    let totalCPUUsageRatio: Double
+    let totalMemoryBytes: UInt64
+
+    var id: DeveloperTool { tool }
+
+    static func aggregate(from processes: [ProcessStats]) -> [DeveloperToolGroup] {
+        var grouped: [DeveloperTool: (count: Int, cpu: Double, memory: UInt64)] = [:]
+
+        for process in processes {
+            guard let tool = process.developerTool else { continue }
+            var entry = grouped[tool] ?? (0, 0, 0)
+            entry.count += 1
+            entry.cpu += process.cpuUsageRatio
+            entry.memory += process.residentMemoryBytes
+            grouped[tool] = entry
+        }
+
+        return grouped
+            .map { tool, entry in
+                DeveloperToolGroup(
+                    tool: tool,
+                    processCount: entry.count,
+                    totalCPUUsageRatio: entry.cpu,
+                    totalMemoryBytes: entry.memory
+                )
+            }
+            .sorted {
+                $0.totalMemoryBytes != $1.totalMemoryBytes
+                    ? $0.totalMemoryBytes > $1.totalMemoryBytes
+                    : $0.tool.sortOrder < $1.tool.sortOrder
+            }
     }
 }
 

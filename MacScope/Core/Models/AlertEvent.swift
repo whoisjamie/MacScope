@@ -1,6 +1,6 @@
 import Foundation
 
-struct AlertEvent: Identifiable, Equatable, Sendable {
+struct AlertEvent: Identifiable, Equatable, Sendable, Codable {
     let id: UUID
     let ruleID: UUID
     let triggeredAt: Date

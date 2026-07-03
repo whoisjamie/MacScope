@@ -1,7 +1,12 @@
 import Foundation
+import OSLog
+
+extension Logger {
+    static let macScope = Logger(subsystem: "dev.macscope.MacScope", category: "Metrics")
+}
 
 protocol MonitoringService: Sendable {
-    func snapshots(interval: Duration) -> AsyncStream<SystemSnapshot>
+    func snapshots(interval: Duration, historyRetention: TimeInterval) -> AsyncStream<SystemSnapshot>
 }
 
 final class SystemMonitoringService: MonitoringService, @unchecked Sendable {
@@ -16,16 +21,17 @@ final class SystemMonitoringService: MonitoringService, @unchecked Sendable {
         self.historyStore = historyStore
     }
 
-    func snapshots(interval: Duration) -> AsyncStream<SystemSnapshot> {
-        AsyncStream { continuation in
+    func snapshots(interval: Duration, historyRetention: TimeInterval) -> AsyncStream<SystemSnapshot> {
+        AsyncStream(SystemSnapshot.self, bufferingPolicy: .unbounded) { continuation in
             let task = Task {
                 while !Task.isCancelled {
                     do {
                         var snapshot = try await collector.collectSnapshot()
-                        let samples = await historyStore.append(snapshot.metricSamples, now: snapshot.capturedAt)
+                        let samples = await historyStore.append(snapshot.metricSamples, now: snapshot.capturedAt, retentionInterval: historyRetention)
                         snapshot = snapshot.withHistory(samples)
                         continuation.yield(snapshot)
                     } catch {
+                        Logger.macScope.error("Snapshot collection failed: \(error.localizedDescription)")
                         continuation.yield(.placeholder())
                     }
 
@@ -56,8 +62,8 @@ extension SystemSnapshot {
             disk: disk,
             network: network,
             battery: battery,
-            topCPUProcesses: topCPUProcesses,
-            topMemoryProcesses: topMemoryProcesses,
+            thermalState: thermalState,
+            processSample: processSample,
             historySamples: samples
         )
     }

@@ -24,6 +24,10 @@ protocol BatteryStatsCollecting: Sendable {
     func collectBatteryStats() async throws -> BatteryStats
 }
 
+protocol ThermalStateCollecting: Sendable {
+    func collectThermalState() async throws -> SystemThermalState
+}
+
 protocol SystemSnapshotCollecting: Sendable {
     func collectSnapshot() async throws -> SystemSnapshot
 }
